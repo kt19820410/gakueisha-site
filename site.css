@@ -3,7 +3,7 @@
   --ink:#1b2559; --ink-soft:#4d5779; --muted:#7a83a3;
   --bg:#ffffff; --soft:#f3f6fd; --soft2:#e9effc; --line:#e1e7f3; --card:#ffffff;
   --brand:#2f54eb; --brand-d:#1d3bc0; --accent:#ffc93c;
-  --hp:#ff6b5b; --hp-s:#fff0ed; --ast:#ff9418; --ast-s:#fff4e5; --spp:#1d9bf0; --spp-s:#e8f5ff; --con:#12a37d; --con-s:#e5f7f0;
+  --hp:#ff6b5b; --hp-s:#fff0ed; --ast:#ff9418; --ast-s:#fff4e5; --spp:#1d9bf0; --spp-s:#e8f5ff; --con:#12a37d; --con-s:#e5f7f0; --ptn:#7552e8; --ptn-s:#f0ecff;
   --c:var(--brand); --c-s:var(--soft2);
   --r:20px; --r-s:12px; --shadow:0 12px 36px rgba(27,37,89,.10); --shadow-s:0 4px 14px rgba(27,37,89,.08);
   --f-jp:"Zen Kaku Gothic New","Noto Sans JP",sans-serif; --f-body:"Noto Sans JP",sans-serif; --f-en:"Outfit","Zen Kaku Gothic New",sans-serif;
@@ -11,12 +11,13 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --ink:#e8ecfb; --ink-soft:#b9c1dc; --muted:#8d96b6; --bg:#0f1430; --soft:#161d40; --soft2:#1d2550; --line:#2a3360; --card:#182044;
-  --hp-s:#3a1f24; --ast-s:#3a2a14; --spp-s:#13304a; --con-s:#123a30; color-scheme:dark}}
+  --hp-s:#3a1f24; --ast-s:#3a2a14; --spp-s:#13304a; --con-s:#123a30; --ptn-s:#2a2356; color-scheme:dark}}
 :root[data-theme="dark"]{--ink:#e8ecfb; --ink-soft:#b9c1dc; --muted:#8d96b6; --bg:#0f1430; --soft:#161d40; --soft2:#1d2550; --line:#2a3360; --card:#182044;
-  --hp-s:#3a1f24; --ast-s:#3a2a14; --spp-s:#13304a; --con-s:#123a30; color-scheme:dark}
+  --hp-s:#3a1f24; --ast-s:#3a2a14; --spp-s:#13304a; --con-s:#123a30; --ptn-s:#2a2356; color-scheme:dark}
 
 body.p-hp{--c:var(--hp);--c-s:var(--hp-s)} body.p-ast{--c:var(--ast);--c-s:var(--ast-s)}
 body.p-spp{--c:var(--spp);--c-s:var(--spp-s)} body.p-con{--c:var(--con);--c-s:var(--con-s)}
+body.p-ptn{--c:var(--ptn);--c-s:var(--ptn-s)}
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -365,3 +366,17 @@ body.has-fix footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 }
 
 .gnav a{white-space:nowrap}
+
+/* ===== 5つ目のサービス（パートナー制度） ===== */
+.svc .s-ptn{--c:var(--ptn);--c-s:var(--ptn-s)}
+@media (min-width:640px){.svc .s-ptn{grid-column:1/-1;grid-template-rows:auto;grid-template-columns:1fr 1fr}.svc .s-ptn .thumb{aspect-ratio:auto;min-height:260px;position:relative}.svc .s-ptn .thumb img{position:absolute;inset:0}.svc .s-ptn .thumb .no{z-index:1}.svc .s-ptn .body{padding:26px 28px}}
+/* メニューが1つ増えた分、PCのヘッダーの間隔を詰める */
+@media (min-width:360px){.logo small{white-space:nowrap}}
+@media (min-width:1180px){.top .wrap{max-width:1240px}.gnav{gap:0}.gnav a{font-size:.84rem;padding:8px 9px;gap:7px}.gnav .cta{padding:9px 16px}}
+/* 以前からあったPC表示のずれを修正 */
+.svc a{grid-template-columns:minmax(0,1fr)}
+@media (min-width:1080px){.svc a:not(.s-ptn) h3{font-size:1.02rem;letter-spacing:0}}
+@media (min-width:640px){.svc a.s-ptn{grid-template-columns:1fr 1fr}}
+.why article{align-content:start}
+a [data-jg]{text-decoration:inherit}
+.sups .media:has(.formula){aspect-ratio:auto}
