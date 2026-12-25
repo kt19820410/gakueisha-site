@@ -41,6 +41,10 @@
 .agree label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:700}
 .agree input{width:20px;height:20px;margin-top:3px;accent-color:var(--brand);flex:none}
 .agree p{margin-top:8px;color:var(--ink-soft);font-weight:400;font-size:.8rem;line-height:1.7}
+.nosales{margin-top:4px;background:var(--hp-s);border:2px solid var(--hp);border-radius:var(--r-s);padding:16px 18px}
+.nosales b{display:block;font-size:1.05rem;margin-bottom:4px}
+.nosales p{font-size:.88rem;line-height:1.75}
+.nosales-s{font-size:.84rem;font-weight:700;text-align:center;margin-bottom:-8px}
 .submit{width:100%;min-height:56px;border:0;border-radius:999px;background:var(--brand);color:#fff;font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
 .submit:disabled{opacity:.6;cursor:wait}
 .msg{display:none;border-radius:var(--r);padding:22px 20px;margin-top:28px}
@@ -69,6 +73,7 @@
 
 <section style="padding-top:0">
   <div class="wrap" style="max-width:760px">
+    <div class="nosales"><b>営業・売り込みはお断りします</b><p>こちらは、学習塾の方からのご相談専用の窓口です。営業・広告・サービスのご案内には、ご返信いたしません。<br>LINEやメールでも同じです。</p></div>
     <form class="form" id="cform" novalidate>
       <div class="f"><label for="juku">塾名・会社名<span class="req">必須</span></label><input type="text" id="juku" name="juku" required autocomplete="organization" placeholder="例：〇〇個別指導塾"></div>
       <div class="f"><label for="name">お名前<span class="req">必須</span></label><input type="text" id="name" name="name" required autocomplete="name" placeholder="例：山田 太郎"></div>
@@ -90,6 +95,7 @@
         <label><input type="checkbox" id="agree" required>個人情報の取り扱いに同意する</label>
         <p>ご入力いただいた情報は、お問い合わせへの回答とご連絡のためだけに使い、法令に基づく場合を除いて第三者に提供することはありません。詳しくは<a href="privacy.html" target="_blank">プライバシーポリシー</a>をご覧ください。</p>
       </div>
+      <p class="nosales-s">営業目的での送信はご遠慮ください。</p>
       <button class="submit" type="submit" id="send">送信する</button>
     </form>
 
